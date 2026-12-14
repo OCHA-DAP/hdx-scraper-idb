@@ -60,6 +60,18 @@ class Pipeline:
             resources_order = [resources_info_ids.index(rid) for rid in resource_ids]
             resources_info = [resources_info[index] for index in resources_order]
 
+            resource_names = [r["name"] for r in resources_info]
+            if len(resource_names) != len(set(resource_names)):
+                for resource_name in set(resource_names):
+                    if resource_names.count(resource_name) == 1:
+                        continue
+                    i = 1
+                    for j, r in enumerate(resources_info):
+                        if r["name"] == resource_name:
+                            r["name"] = f"{resource_name} ({i})"
+                            resources_info[j] = r
+                            i += 1
+
             resource_list = ["- " + r["name"] for r in resources_info]
             dataset["notes"] = (
                 self._configuration["notes"]
