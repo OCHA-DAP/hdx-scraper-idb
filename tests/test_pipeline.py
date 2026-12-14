@@ -25,7 +25,7 @@ class TestPipeline:
                 )
                 pipeline = Pipeline(configuration, retriever, tempdir)
                 datasets = pipeline.generate_datasets()
-                assert len(datasets) == 14
+                assert len(datasets) == 11
 
                 dataset = datasets[0]
                 dataset.update_from_yaml(
@@ -34,7 +34,6 @@ class TestPipeline:
                 assert dataset == {
                     "name": "idb-demographic-social-indicators",
                     "title": "Latin America and the Caribbean: Demographic social indicators",
-                    "dataset_date": "[1986-01-01T00:00:00 TO 2026-09-07T23:59:59]",
                     "tags": [
                         {
                             "name": "population",
@@ -73,7 +72,8 @@ class TestPipeline:
                         {"name": "hti"},
                         {"name": "hnd"},
                     ],
-                    "notes": "This dataset contains data from the Inter-American Development Bank's [Open Data Catalog](https://data.iadb.org/). The Social Indicators of Latin America and the Caribbean database offers a comprehensive view of social development trends across 21 countries in the region, spanning from 1990 to the present. This unique database compiles and standardizes social indicators using national household surveys, census data, and other validated sources, providing a robust foundation for regional comparisons.  \n  \nThis dataset includes the following indicators:  \n- Total population  \n- Percentage of men in population  \n- Percentage of women in population  \n- Percentage of the population under age 18 (Census)  \n- Percentage of population ages 65 and above (Census)  \n  \nFor links to individual indicator metadata and methodologies, see resource descriptions.",
+                    "notes": "This dataset contains data from the Inter-American Development Bank's [Open Data Catalog](https://data.iadb.org/). The Social Indicators of Latin America and the Caribbean database offers a comprehensive view of social development trends across 21 countries in the region, spanning from 1990 to the present. This unique database compiles and standardizes social indicators using national household surveys, census data, and other validated sources, providing a robust foundation for regional comparisons.  \n  \nThis dataset includes the following indicators:  \n- Total population  \n- Percentage of men in population  \n- Percentage of women in population  \n- Dependency ratio  \n- Percentage of population ages 0-15  \n- Percentage of population ages 16-30  \n- Percentage of population ages 31-45  \n- Percentage of population ages 46-60  \n- Percentage of population ages 61-75  \n- Percentage of population ages 76 and above  \n  \nFor links to individual indicator metadata and methodologies, see resource descriptions.",
+                    "dataset_date": "[1986-01-01T00:00:00 TO 2026-09-07T23:59:59]",
                     "license_id": "cc-by",
                     "methodology": "Direct Observational Data/Anecdotal Data",
                     "caveats": "These indicators are not intended to serve as official statistics for individual countries, but rather to provide a standardized regional perspective.",
@@ -106,15 +106,45 @@ class TestPipeline:
                         "format": "csv",
                     },
                     {
-                        "name": "Percentage of the population under age 18 (Census)",
-                        "description": "Percentage of the population under 18 years of age (Census)",
-                        "url": "https://data.iadb.org/datastore/dump/9ba6863e-8d99-480e-b723-e2e40439de71?bom=True&format=csv",
+                        "name": "Dependency ratio",
+                        "description": "Ratio of the number of children (0-14 years old) and older persons (65 years or over) to the working-age population (15-64 years old)",
+                        "url": "https://data.iadb.org/datastore/dump/e6952e83-0715-47a1-a549-9690664ac6d1?bom=True&format=csv",
                         "format": "csv",
                     },
                     {
-                        "name": "Percentage of population ages 65 and above (Census)",
-                        "description": "Percentage population 65 years of age or older (Census)",
-                        "url": "https://data.iadb.org/datastore/dump/97811ec4-8743-4c98-8323-0d45af35bb69?bom=True&format=csv",
+                        "name": "Percentage of population ages 0-15",
+                        "description": "Percentage of population under 15 years of age",
+                        "url": "https://data.iadb.org/datastore/dump/804857a0-cbda-4e89-9e1a-972a2a400c84?bom=True&format=csv",
+                        "format": "csv",
+                    },
+                    {
+                        "name": "Percentage of population ages 16-30",
+                        "description": "Percentage of the population aged 15 to 30 years old",
+                        "url": "https://data.iadb.org/datastore/dump/f05cbdfd-f13f-4cfa-be88-b5a2df86cac4?bom=True&format=csv",
+                        "format": "csv",
+                    },
+                    {
+                        "name": "Percentage of population ages 31-45",
+                        "description": "Percentage of the population aged 31 to 45 years old",
+                        "url": "https://data.iadb.org/datastore/dump/b452da71-01db-4faa-bd8c-79ea7d89505a?bom=True&format=csv",
+                        "format": "csv",
+                    },
+                    {
+                        "name": "Percentage of population ages 46-60",
+                        "description": "Percentage of the population aged 46 to 60 years old",
+                        "url": "https://data.iadb.org/datastore/dump/7bfa6198-02c8-4a58-aa3a-5b86e08694e8?bom=True&format=csv",
+                        "format": "csv",
+                    },
+                    {
+                        "name": "Percentage of population ages 61-75",
+                        "description": "Percentage of the population aged 61 to 75 years old",
+                        "url": "https://data.iadb.org/datastore/dump/86f73877-0e68-443f-ac43-b8400eefb7ff?bom=True&format=csv",
+                        "format": "csv",
+                    },
+                    {
+                        "name": "Percentage of population ages 76 and above",
+                        "description": "Percentage of the population aged 76 years or older",
+                        "url": "https://data.iadb.org/datastore/dump/1dd1c6f7-7f32-4036-af69-4575e721716b?bom=True&format=csv",
                         "format": "csv",
                     },
                 ]
