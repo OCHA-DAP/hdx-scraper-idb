@@ -60,6 +60,18 @@ class Pipeline:
             resources_order = [resources_info_ids.index(rid) for rid in resource_ids]
             resources_info = [resources_info[index] for index in resources_order]
 
+            resource_names = [r["name"] for r in resources_info]
+            if len(resource_names) != len(set(resource_names)):
+                for resource_name in set(resource_names):
+                    if resource_names.count(resource_name) == 1:
+                        continue
+                    i = 1
+                    for j, r in enumerate(resources_info):
+                        if r["name"] == resource_name:
+                            r["name"] = f"{resource_name} ({i})"
+                            resources_info[j] = r
+                            i += 1
+
             resource_list = ["- " + r["name"] for r in resources_info]
             dataset["notes"] = (
                 self._configuration["notes"]
@@ -72,9 +84,13 @@ class Pipeline:
             for resource_info in resources_info:
                 end_dates.append(parse_date(resource_info["last_modified"]))
                 download_url = f"https://data.iadb.org/datastore/dump/{resource_info['id']}?bom=True&format=csv"
+                resource_descriptions = dataset_info.get("resource_descriptions", {})
+                resource_description = resource_descriptions.get(resource_info["id"])
+                if not resource_description:
+                    resource_description = resource_info["description"]
                 resource = {
                     "name": resource_info["name"],
-                    "description": resource_info["description"],
+                    "description": resource_description,
                     "url": download_url,
                     "format": "csv",
                 }
