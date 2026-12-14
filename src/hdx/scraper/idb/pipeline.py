@@ -72,9 +72,13 @@ class Pipeline:
             for resource_info in resources_info:
                 end_dates.append(parse_date(resource_info["last_modified"]))
                 download_url = f"https://data.iadb.org/datastore/dump/{resource_info['id']}?bom=True&format=csv"
+                resource_descriptions = dataset_info.get("resource_descriptions", {})
+                resource_description = resource_descriptions.get(resource_info["id"])
+                if not resource_description:
+                    resource_description = resource_info["description"]
                 resource = {
                     "name": resource_info["name"],
-                    "description": resource_info["description"],
+                    "description": resource_description,
                     "url": download_url,
                     "format": "csv",
                 }

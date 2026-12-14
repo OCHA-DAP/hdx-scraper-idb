@@ -108,3 +108,6 @@ datasets:
       - b781ee10-09e8-43d3-8eb2-2ad2b9f819c9
     tags:
       - population
+    resource_descriptions:
+      d9a348a0-8152-4eb0-bc5f-1a8637c99796: "Source: National household surveys harmonised by the IDB. National level, annual where available.  \nDescription: Percentage of people who self-identify as indigenous, based on the national classification."
+      b781ee10-09e8-43d3-8eb2-2ad2b9f819c9: "Source: National population and housing censuses. National and admin 1 level, by census round.  \nDescription: Percentage of people who self-identify as indigenous, based on the national classification."
