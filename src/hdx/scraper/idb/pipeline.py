@@ -45,31 +45,28 @@ class Pipeline:
             dataset.add_tags(dataset_info["tags"])
             dataset.add_country_locations(isos)
 
-            resource_names = dataset_info["resources"]
-            resource_list = ["- " + r for r in resource_names]
+            # Add resources
+            resource_ids = dataset_info["resources"]
+            resources_info = [
+                r for r in metadata["resources"] if r["id"] in resource_ids
+            ]
+            if len(resources_info) < len(resource_ids):
+                logger.error(f"{name}: not all resources listed in config were found")
+                continue
+            if len(resources_info) > len(resource_ids):
+                logger.error(f"{name}: duplicate resources found in metadata")
+                continue
+            resources_info_ids = [r["id"] for r in resources_info]
+            resources_order = [resources_info_ids.index(rid) for rid in resource_ids]
+            resources_info = [resources_info[index] for index in resources_order]
+
+            resource_list = ["- " + r["name"] for r in resources_info]
             dataset["notes"] = (
                 self._configuration["notes"]
                 + "  \n  \nThis dataset includes the following indicators:  \n"
                 + "  \n".join(resource_list)
                 + "  \n  \nFor links to individual indicator metadata and methodologies, see resource descriptions."
             )
-
-            # Add resources
-            resources_info = [
-                r for r in metadata["resources"] if r["name"] in resource_names
-            ]
-            if len(resources_info) < len(resource_names):
-                logger.error(f"{name}: not all resources listed in config were found")
-            if len(resources_info) > len(resource_names):
-                for i, r in enumerate(resources_info):
-                    r["name"] = f"{r['name']} ({i + 1})"
-                    resources_info[i] = r
-            if len(resources_info) == len(resource_names):
-                resources_info_names = [r["name"] for r in resources_info]
-                resources_order = [
-                    resources_info_names.index(name) for name in resource_names
-                ]
-                resources_info = [resources_info[index] for index in resources_order]
 
             end_dates = []
             for resource_info in resources_info:

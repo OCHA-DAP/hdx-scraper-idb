@@ -56,6 +56,7 @@ def configuration(config_dir):
             {"name": "pan", "title": "Panama"},
             {"name": "per", "title": "Peru"},
             {"name": "pri", "title": "Puerto Rico"},
+            {"name": "pry", "title": "Paraguay"},
             {"name": "sur", "title": "Suriname"},
             {"name": "tto", "title": "Trinidad and Tobago"},
             {"name": "ury", "title": "Uruguay"},
@@ -81,7 +82,6 @@ def configuration(config_dir):
                 "poverty",
                 "socioeconomics",
                 "urban",
-                "vaccination-immunization",
                 "water sanitation and hygiene-wash",
             )
         ],
